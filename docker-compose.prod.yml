@@ -1,0 +1,66 @@
+name: traja-erp-production
+services:
+  db:
+    image: postgis/postgis:16-3.5
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: traja
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${TRAJA_DB_ADMIN_PASSWORD:?Isi TRAJA_DB_ADMIN_PASSWORD di file .env}
+    volumes:
+      - traja_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d traja"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: ../../Dockerfile.api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 4097
+      TRAJA_TRUST_PROXY: "true"
+      DATABASE_URL: ${DATABASE_URL:?Isi DATABASE_URL di file .env}
+      MIGRATION_DATABASE_URL: ${MIGRATION_DATABASE_URL:?Isi MIGRATION_DATABASE_URL di file .env}
+      DATABASE_SSL: "false"
+      TRAJA_PRIVATE_KEY: ${TRAJA_PRIVATE_KEY:?Isi TRAJA_PRIVATE_KEY (32-byte base64) di file .env}
+      TRAJA_CORS_ORIGINS: ${TRAJA_CORS_ORIGINS:-http://localhost:3005,http://127.0.0.1:3005}
+      TRAJA_DASHBOARD_URL: ${TRAJA_DASHBOARD_URL:-http://localhost:3005}
+      TRAJA_MAIL_FROM: ${TRAJA_MAIL_FROM:-TRAJA Keamanan <no-reply@traja.local>}
+      TRAJA_PHOTO_STORAGE_MODE: ${TRAJA_PHOTO_STORAGE_MODE:-local_encrypted}
+      TRAJA_PRIVATE_PHOTO_DIR: /data/private-photos
+      TRAJA_PRIVATE_PHOTO_REPLICA_DIR: /data/private-photos-replica
+      TRAJA_DOC_STORAGE_DIR: /data/docs
+      TRAJA_BACKUP_DIR: /data/backups
+    ports:
+      - "4097:4097"
+    volumes:
+      - traja_storage:/data
+
+  dashboard:
+    build:
+      context: ./apps/dashboard
+      dockerfile: ../../Dockerfile.dashboard
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:4097}
+    restart: unless-stopped
+    depends_on:
+      - api
+    environment:
+      NODE_ENV: production
+      PORT: 3005
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:4097}
+    ports:
+      - "3005:3005"
+
+volumes:
+  traja_pgdata:
+  traja_storage:
