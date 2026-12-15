@@ -3,7 +3,7 @@
 > **Stop paying $20–$40/user/month for fragmented accounting & field sales SaaS.** Own the full production-tested monorepo (`Fastify + PostgreSQL/PostGIS + Next.js 16 + Expo React Native`) and run it on your own server with **$0/seat recurring fees**.
 
 [![TRAJA Landing Page & ROI Calculator](https://img.shields.io/badge/Live_Overview_%26_ROI-hidantec.github.io%2Ftraja-0B6E65?style=for-the-badge)](https://hidantec.github.io/traja/)
-[![Get Full Source Kit](https://img.shields.io/badge/Get_Full_Source_Kit-$99_USD_%2F_Rp799k-F0552A?style=for-the-badge)](https://hidantec.github.io/traja/#paket)
+[![Get Full Source Kit](https://img.shields.io/badge/Buy_on_Gumroad-$99_USD-F0552A?style=for-the-badge)](https://hidantec.gumroad.com/l/traja-erp)
 [![Tests Passing](https://img.shields.io/badge/Automated_Tests-1%2C174%2B_Passing-1E9E5A?style=for-the-badge)](#verified-engineering-metrics)
 
 ---
@@ -64,6 +64,7 @@ This public showcase repository provides the **production Docker orchestration (
 
 To obtain the **complete commercial monorepo (`apps/api`, `apps/dashboard`, `apps/field`)** with 10-minute Docker setup & unlimited agency white-label deployment rights:
 
-- 🌐 **Landing Page, Posters & ROI Calculator:** **[https://hidantec.github.io/traja/](https://hidantec.github.io/traja/)**
-- 🛒 **Indonesia Instant Checkout (IDR 799,000):** **[https://lynk.id/tecers/ppxwx50kgxwq](https://lynk.id/tecers/ppxwx50kgxwq)**
-- 🌍 **Global USD License ($99 Full Kit / $499 Turnkey White-Label):** Email `hidan.tecers@gmail.com` or WhatsApp **[+62 812-2190-0326](https://wa.me/6281221900326)**
+- 🌐 **Landing Page, Posters & ROI Calculator:** **[https://hidantec.github.io/traja/?lang=en](https://hidantec.github.io/traja/?lang=en)**
+- 🌍 **Global USD Instant Checkout (Gumroad — $99 Early Bird):** **[https://hidantec.gumroad.com/l/traja-erp](https://hidantec.gumroad.com/l/traja-erp)**
+- 🛒 **Indonesia Instant Checkout (Lynk.id — IDR 799,000):** **[https://lynk.id/tecers/ppxwx50kgxwq](https://lynk.id/tecers/ppxwx50kgxwq)**
+- 💬 **White-Label Setup / Enterprise Inquiries:** Email `hidan.tecers@gmail.com` or WhatsApp **[+62 812-2190-0326](https://wa.me/6281221900326)**
